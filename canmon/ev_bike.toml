@@ -1,0 +1,40 @@
+# Example rules for the made-up bike in ev_bike.dbc.
+# These limits are examples. Set your own from your cell and inverter datasheets.
+
+[[rule]]
+name = "cell_overtemp"
+when = "TempMax >= 60"
+hold = 0.2
+severity = "stop"
+
+[[rule]]
+name = "cell_undervoltage"
+when = "CellMin < 2.8"
+hold = 0.2
+severity = "stop"
+
+[[rule]]
+name = "cell_imbalance"
+when = "CellMax - CellMin > 0.15"
+hold = 0.5
+severity = "warn"
+
+[[rule]]
+name = "isolation_low"
+when = "IsolationKohm < 300"
+hold = 0.1
+severity = "stop"
+
+# The pack and the inverter measure the same bus. A gap means a contactor,
+# a connection or a sensor has failed.
+[[rule]]
+name = "bus_voltage_mismatch"
+when = "abs(PackVoltage - BusVoltage) > 25"
+hold = 0.1
+severity = "stop"
+
+[[rule]]
+name = "throttle_with_brake"
+when = "Brake == 1 and Throttle > 25"
+hold = 0.3
+severity = "warn"

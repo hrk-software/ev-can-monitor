@@ -1,0 +1,36 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: BMS INVERTER VCU
+
+BO_ 256 PackStatus: 8 BMS
+ SG_ PackVoltage : 0|16@1+ (0.1,0) [0|650] "V" VCU
+ SG_ PackCurrent : 16|16@1- (0.1,0) [-400|400] "A" VCU
+ SG_ StateOfCharge : 32|8@1+ (0.5,0) [0|100] "%" VCU
+ SG_ IsolationKohm : 40|16@1+ (1,0) [0|65535] "kOhm" VCU
+
+BO_ 257 CellStatus: 8 BMS
+ SG_ CellMin : 0|16@1+ (0.001,0) [0|5] "V" VCU
+ SG_ CellMax : 16|16@1+ (0.001,0) [0|5] "V" VCU
+ SG_ TempMax : 32|8@1+ (1,-40) [-40|215] "degC" VCU
+
+BO_ 512 InverterStatus: 8 INVERTER
+ SG_ BusVoltage : 0|16@1+ (0.1,0) [0|650] "V" VCU
+ SG_ MotorRpm : 16|16@1- (1,0) [-10000|10000] "rpm" VCU
+ SG_ Torque : 32|16@1- (0.1,0) [-500|500] "Nm" VCU
+ SG_ InverterTemp : 48|8@1+ (1,-40) [-40|215] "degC" VCU
+
+BO_ 768 RiderInput: 8 VCU
+ SG_ Throttle : 0|8@1+ (0.5,0) [0|100] "%" INVERTER
+ SG_ Speed : 8|16@1+ (0.1,0) [0|400] "km/h" INVERTER
+ SG_ Brake : 24|1@1+ (1,0) [0|1] "" INVERTER
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 256 20;
+BA_ "GenMsgCycleTime" BO_ 257 100;
+BA_ "GenMsgCycleTime" BO_ 512 10;
+BA_ "GenMsgCycleTime" BO_ 768 10;

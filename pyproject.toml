@@ -1,0 +1,34 @@
+[project]
+name = "ev-can-monitor"
+version = "1.0.0"
+description = "Find faults in CAN bus data from any vehicle with a DBC file"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = ["cantools>=39", "python-can>=4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+canmon = "canmon.__main__:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["canmon"]
+
+[tool.setuptools.package-data]
+canmon = ["*.dbc", "*.toml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "B"]
+ignore = ["E501", "B905"]
